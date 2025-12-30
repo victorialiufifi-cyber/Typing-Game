@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Master - Beginner Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>⌨️ Typing Master</h1>
+            <p class="subtitle">Learn to type like a pro!</p>
+        </header>
+
+        <!-- Level Selection Screen -->
+        <div id="level-selection" class="level-selection">
+            <h2>Choose Your Level</h2>
+            <div class="levels-grid">
+                <div class="level-card" data-level="1">
+                    <div class="level-number">Level 1</div>
+                    <div class="level-name">Home Row</div>
+                    <div class="level-keys">A S D F G H J K L ;</div>
+                    <div class="level-description">Words: sad, dad, all, glass, flash...</div>
+                    <div class="level-status unlocked">✓ Unlocked</div>
+                </div>
+                <div class="level-card" data-level="2">
+                    <div class="level-number">Level 2</div>
+                    <div class="level-name">Top Row</div>
+                    <div class="level-keys">+ Q W E R T Y U I O P</div>
+                    <div class="level-description">Words: type, write, water, people...</div>
+                    <div class="level-status locked">🔒 Locked</div>
+                </div>
+                <div class="level-card" data-level="3">
+                    <div class="level-number">Level 3</div>
+                    <div class="level-name">Bottom Row</div>
+                    <div class="level-keys">+ Z X C V B N M , .</div>
+                    <div class="level-description">Words: man, come, home, name, music...</div>
+                    <div class="level-status locked">🔒 Locked</div>
+                </div>
+                <div class="level-card" data-level="4">
+                    <div class="level-number">Level 4</div>
+                    <div class="level-name">Numbers</div>
+                    <div class="level-keys">+ 0 1 2 3 4 5 6 7 8 9</div>
+                    <div class="level-description">Words: page1, room12, year2024...</div>
+                    <div class="level-status locked">🔒 Locked</div>
+                </div>
+                <div class="level-card" data-level="5">
+                    <div class="level-number">Level 5</div>
+                    <div class="level-name">Special Keys</div>
+                    <div class="level-keys">All Keys + Symbols</div>
+                    <div class="level-description">Words: hi!, name@mail.com, cost$5...</div>
+                    <div class="level-status locked">🔒 Locked</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="game-screen hidden">
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-label">Level:</span>
+                    <span id="current-level" class="stat-value">1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Score:</span>
+                    <span id="score" class="stat-value">100%</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Words:</span>
+                    <span id="words-completed" class="stat-value">0/10</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Pass:</span>
+                    <span id="pass-requirement" class="stat-value">90%</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <!-- Score Bar -->
+            <div class="score-bar-container">
+                <div class="score-bar-label">Score Meter</div>
+                <div class="score-bar-track">
+                    <div class="score-bar-fill" id="score-bar-fill">
+                        <span class="score-bar-text" id="score-bar-text">100%</span>
+                    </div>
+                    <div class="score-bar-threshold">
+                        <span class="threshold-label">90%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Word Display -->
+            <div class="letter-display">
+                <div id="word-display" class="word-display">
+                    <span id="typed-part" class="typed-part"></span><span id="current-char" class="current-char">a</span><span id="remaining-part" class="remaining-part">pple</span>
+                </div>
+                <div class="hint-text">
+                    <span id="hint-finger"></span>
+                    <span id="hint-hand"></span>
+                </div>
+            </div>
+
+            <!-- Visual Keyboard -->
+            <div class="keyboard">
+                <!-- Number Row -->
+                <div class="keyboard-row">
+                    <div class="key" data-key="`">~<br>`</div>
+                    <div class="key" data-key="1">!<br>1</div>
+                    <div class="key" data-key="2">@<br>2</div>
+                    <div class="key" data-key="3">#<br>3</div>
+                    <div class="key" data-key="4">$<br>4</div>
+                    <div class="key" data-key="5">%<br>5</div>
+                    <div class="key" data-key="6">^<br>6</div>
+                    <div class="key" data-key="7">&<br>7</div>
+                    <div class="key" data-key="8">*<br>8</div>
+                    <div class="key" data-key="9">(<br>9</div>
+                    <div class="key" data-key="0">)<br>0</div>
+                    <div class="key" data-key="-">_<br>-</div>
+                    <div class="key" data-key="=">+<br>=</div>
+                    <div class="key key-large" data-key="Backspace">Backspace</div>
+                </div>
+
+                <!-- Top Letter Row -->
+                <div class="keyboard-row">
+                    <div class="key key-large" data-key="Tab">Tab</div>
+                    <div class="key" data-key="q">Q</div>
+                    <div class="key" data-key="w">W</div>
+                    <div class="key" data-key="e">E</div>
+                    <div class="key" data-key="r">R</div>
+                    <div class="key" data-key="t">T</div>
+                    <div class="key" data-key="y">Y</div>
+                    <div class="key" data-key="u">U</div>
+                    <div class="key" data-key="i">I</div>
+                    <div class="key" data-key="o">O</div>
+                    <div class="key" data-key="p">P</div>
+                    <div class="key" data-key="[">{<br>[</div>
+                    <div class="key" data-key="]">}<br>]</div>
+                    <div class="key" data-key="\">|<br>\</div>
+                </div>
+
+                <!-- Home Row -->
+                <div class="keyboard-row">
+                    <div class="key key-large" data-key="CapsLock">Caps</div>
+                    <div class="key home-key" data-key="a">A</div>
+                    <div class="key home-key" data-key="s">S</div>
+                    <div class="key home-key" data-key="d">D</div>
+                    <div class="key home-key" data-key="f">F</div>
+                    <div class="key home-key" data-key="g">G</div>
+                    <div class="key home-key" data-key="h">H</div>
+                    <div class="key home-key" data-key="j">J</div>
+                    <div class="key home-key" data-key="k">K</div>
+                    <div class="key home-key" data-key="l">L</div>
+                    <div class="key home-key" data-key=";">:<br>;</div>
+                    <div class="key" data-key="'">"<br>'</div>
+                    <div class="key key-xlarge" data-key="Enter">Enter</div>
+                </div>
+
+                <!-- Bottom Row -->
+                <div class="keyboard-row">
+                    <div class="key key-xlarge" data-key="Shift">Shift</div>
+                    <div class="key" data-key="z">Z</div>
+                    <div class="key" data-key="x">X</div>
+                    <div class="key" data-key="c">C</div>
+                    <div class="key" data-key="v">V</div>
+                    <div class="key" data-key="b">B</div>
+                    <div class="key" data-key="n">N</div>
+                    <div class="key" data-key="m">M</div>
+                    <div class="key" data-key=",">&lt;<br>,</div>
+                    <div class="key" data-key=".">&gt;<br>.</div>
+                    <div class="key" data-key="/">?<br>/</div>
+                    <div class="key key-xlarge" data-key="Shift">Shift</div>
+                </div>
+
+                <!-- Space Row -->
+                <div class="keyboard-row">
+                    <div class="key key-large" data-key="Control">Ctrl</div>
+                    <div class="key key-large" data-key="Alt">Alt</div>
+                    <div class="key key-space" data-key=" ">Space</div>
+                    <div class="key key-large" data-key="Alt">Alt</div>
+                    <div class="key key-large" data-key="Control">Ctrl</div>
+                </div>
+            </div>
+
+            <!-- Feedback Message -->
+            <div id="feedback" class="feedback"></div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button id="back-btn" class="btn-secondary">← Back to Levels</button>
+                <button id="restart-btn" class="btn-secondary">↻ Restart Level</button>
+            </div>
+        </div>
+
+        <!-- Level Complete Screen -->
+        <div id="complete-screen" class="complete-screen hidden">
+            <div class="complete-content">
+                <h2>🎉 Level Complete!</h2>
+                <div class="complete-stats">
+                    <div class="complete-stat">
+                        <div class="complete-stat-label">Final Score</div>
+                        <div id="final-score" class="complete-stat-value">0</div>
+                    </div>
+                    <div class="complete-stat">
+                        <div class="complete-stat-label">Accuracy</div>
+                        <div id="final-accuracy" class="complete-stat-value">0%</div>
+                    </div>
+                    <div class="complete-stat">
+                        <div class="complete-stat-label">Correct Keys</div>
+                        <div id="final-correct" class="complete-stat-value">0</div>
+                    </div>
+                    <div class="complete-stat">
+                        <div class="complete-stat-label">Wrong Keys</div>
+                        <div id="final-wrong" class="complete-stat-value">0</div>
+                    </div>
+                </div>
+                <div class="complete-actions">
+                    <button id="next-level-btn" class="btn-primary">Next Level →</button>
+                    <button id="retry-btn" class="btn-secondary">↻ Retry Level</button>
+                    <button id="menu-btn" class="btn-secondary">← Back to Menu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="background-music" preload="auto">
+        <!-- Add your background music file here -->
+        <!-- Example: <source src="music/background.mp3" type="audio/mpeg"> -->
+        <!-- You can use royalty-free music from: freesound.org, incompetech.com, or bensound.com -->
+    </audio>
+
+    <!-- Game Over Music -->
+    <audio id="gameover-music" preload="auto">
+        <source src="music/gameover.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="game.js"></script>
+</body>
+</html>
